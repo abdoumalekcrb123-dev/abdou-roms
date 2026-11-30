@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABDOU ROMS</title>
+<style>
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#263754;--txt:#edf4ff;--muted:#9eb0ca;--blue:#2788ff;--cyan:#19d3e6;--red:#ff5574}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#142b4e 0,transparent 32%),var(--bg);color:var(--txt);font-family:Arial,Tahoma,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);background:#091222dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo b{color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:bold}
+button:hover,.tab.active{background:linear-gradient(120deg,#1768ce,#0c9db8);border-color:#48baff}
+main{max-width:1180px;margin:auto;padding:25px 16px}.hero{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#122746,#10192b);margin-bottom:20px}
+h1{margin:0 0 8px;font-size:clamp(25px,5vw,40px)}p{color:var(--muted);line-height:1.7}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tools input,.tools select,.field input,.field textarea,.field select{background:#091426;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--txt);width:100%;outline:none}
+.tools input{flex:1;min-width:180px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.cover{height:135px;background:linear-gradient(135deg,#183c69,#101a2a);display:flex;align-items:center;justify-content:center;color:#8abfff;font-size:38px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.info{padding:14px}.tag{display:inline-block;background:#18365c;color:#9bd4ff;border-radius:20px;padding:4px 9px;font-size:12px;margin-bottom:8px}.info h3{margin:4px 0 7px}.info p{font-size:13px;min-height:42px;margin:6px 0 12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions a{display:inline-block;text-decoration:none;color:white;background:#176fd4;padding:9px 12px;border-radius:9px;font-size:13px}.actions button{padding:8px 10px;font-size:12px}.empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.admin{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.admin h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field label{display:block;font-size:13px;color:#b9c9df;margin-bottom:6px}.field textarea{min-height:75px;resize:vertical}.wide{grid-column:1/-1}.hint{font-size:12px;color:#91a7c5}.hidden{display:none!important}footer{text-align:center;color:#7185a3;padding:25px}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">ABDOU <b>ROMS</b></div><nav>
+<button onclick="showSection('all')">الرئيسية</button><button onclick="showSection('games')">الألعاب</button><button onclick="showSection('mods')">التعديلات</button><button onclick="showSection('apps')">التطبيقات</button>
+</nav></div></header>
+<main>
+<section class="hero"><h1>مكتبتك الرقمية للألعاب والتطبيقات</h1><p>أضف المحتوى بنفسك عن طريق رابط الموقع أو رابط التحميل المباشر. أنت تتحكم في كل ما يظهر داخل ABDOU ROMS.</p></section>
+<div class="tools"><input id="search" placeholder="ابحث عن لعبة أو تطبيق أو تعديل..." oninput="render()"><select id="device" onchange="render()"><option value="">كل الأجهزة</option><option>PS3</option><option>PS2</option><option>PSP</option><option>PS Vita</option><option>PS1</option><option>Android</option><option>PC</option><option>TV</option><option>Other</option></select></div>
+<div class="tabs"><button class="tab active" data-tab="all" onclick="showSection('all')">الكل</button><button class="tab" data-tab="games" onclick="showSection('games')">🎮 الألعاب</button><button class="tab" data-tab="mods" onclick="showSection('mods')">🧩 التعديلات</button><button class="tab" data-tab="apps" onclick="showSection('apps')">📱 التطبيقات</button></div>
+<div id="items" class="grid"></div>
+<section class="admin" id="admin"><h2>＋ إضافة محتوى جديد</h2><p>أدخل معلومات العنصر والرابط. لا تتم إضافة أي شيء تلقائياً؛ أنت من يضيفه.</p>
+<div class="formgrid">
+<div class="field"><label>القسم</label><select id="kind"><option value="games">الألعاب</option><option value="mods">التعديلات</option><option value="apps">التطبيقات</option></select></div>
+<div class="field"><label>اسم العنصر *</label><input id="name" placeholder="مثال: اسم اللعبة أو التطبيق"></div>
+<div class="field"><label>الجهاز</label><select id="platform"><option>PS3</option><option>PS2</option><option>PSP</option><option>PS Vita</option><option>PS1</option><option>Android</option><option>PC</option><option>TV</option><option>Other</option></select></div>
+<div class="field"><label>رابط الموقع أو التحميل *</label><input id="url" type="url" placeholder="https://example.com"></div>
+<div class="field wide"><label>رابط صورة الغلاف (اختياري)</label><input id="image" type="url" placeholder="https://example.com/cover.jpg"></div>
+<div class="field wide"><label>الوصف</label><textarea id="desc" placeholder="اكتب وصفاً قصيراً..."></textarea></div>
+</div><div class="tools"><button onclick="addItem()">إضافة إلى الموقع</button><button onclick="clearForm()">مسح الحقول</button></div>
+<div class="hint">يُحفظ المحتوى في هذا المتصفح على جهازك. لجعل الإضافات تظهر لكل الزوار، تحتاج لاحقاً إلى استضافة وقاعدة بيانات.</div>
+</section>
+</main><footer>ABDOU ROMS © — أضف فقط روابط المحتوى الذي تملك حق مشاركته أو استخدامه.</footer>
+<script>
+let current='all',items=JSON.parse(localStorage.getItem('abdou_roms_links')||'[]');
+function showSection(s){current=s;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===s));render();document.getElementById('admin').classList.remove('hidden')}
+function safeUrl(u){try{let x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:null}catch(e){return null}}
+function addItem(){
+ let kind=document.getElementById('kind').value,name=document.getElementById('name').value.trim(),url=safeUrl(document.getElementById('url').value.trim());
+ if(!name||!url){alert('اكتب الاسم ورابطاً صحيحاً يبدأ بـ https:// أو http://');return}
+ let image=safeUrl(document.getElementById('image').value.trim())||'';
+ items.unshift({id:Date.now(),kind,name,url,image,platform:document.getElementById('platform').value,desc:document.getElementById('desc').value.trim()});
+ localStorage.setItem('abdou_roms_links',JSON.stringify(items));clearForm();current=kind;showSection(kind);alert('تمت الإضافة بنجاح')}
+function clearForm(){['name','url','image','desc'].forEach(id=>document.getElementById(id).value='')}
+function removeItem(id){if(!confirm('هل تريد حذف هذا العنصر؟'))return;items=items.filter(x=>x.id!==id);localStorage.setItem('abdou_roms_links',JSON.stringify(items));render()}
+function render(){
+ let q=document.getElementById('search').value.toLowerCase(),d=document.getElementById('device').value;
+ let list=items.filter(x=>(current==='all'||x.kind===current)&&(!d||x.platform===d)&&(`${x.name} ${x.desc} ${x.platform}`).toLowerCase().includes(q));
+ let labels={games:'🎮 لعبة',mods:'🧩 تعديل',apps:'📱 تطبيق'};
+ document.getElementById('items').innerHTML=list.length?list.map(x=>`<article class="card"><div class="cover">${x.image?`<img src="${esc(x.image)}" onerror="this.remove()">`:'🎮'}</div><div class="info"><span class="tag">${labels[x.kind]} · ${esc(x.platform)}</span><h3>${esc(x.name)}</h3><p>${esc(x.desc||'لا يوجد وصف.')}</p><div class="actions"><a href="${esc(x.url)}" target="_blank" rel="noopener">زيارة الموقع / تحميل</a><button onclick="removeItem(${x.id})">حذف</button></div></div></article>`).join(''):'<div class="empty">لا يوجد محتوى هنا حالياً. أضف أول عنصر من النموذج بالأسفل.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script></body></html>
